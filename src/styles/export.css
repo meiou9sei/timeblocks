@@ -1,0 +1,57 @@
+.export-modal {
+  max-width: 520px;
+}
+
+.export-body {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.export-question {
+  margin: 0;
+}
+
+.export-choices {
+  display: flex;
+  gap: 8px;
+}
+
+.export-choice {
+  flex: 1;
+  padding: 14px 0;
+}
+
+.export-preview {
+  display: flex;
+  justify-content: center;
+  max-height: 60vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.export-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.export-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Checkerboard so a transparent export is visible in the preview */
+.export-preview--transparent {
+  background:
+    conic-gradient(#8884 25%, transparent 0 50%, #8884 0 75%, transparent 0) 0 0 / 16px 16px;
+}
+
+.export-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

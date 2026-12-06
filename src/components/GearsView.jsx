@@ -20,6 +20,8 @@ export default function GearsView({ fields, gearLog, onFieldsChange, onLogChange
   const [draftFields, setDraftFields] = useState(fields.length ? cloneFields(fields) : [emptyField()])
   const [expandedId, setExpandedId] = useState(null)
   const [justAddedId, setJustAddedId] = useState(null)
+  const [dragId, setDragId] = useState(null)
+  const [overId, setOverId] = useState(null)
 
   const dayLog = gearLog[date] ?? {}
 
@@ -61,6 +63,36 @@ export default function GearsView({ fields, gearLog, onFieldsChange, onLogChange
     setDraftFields(prev => prev.map(f => f.id === id ? { ...f, gears: f.gears.map((g, i) => i === idx ? text : g) } : f))
   }
 
+  function handleFieldDragStart(e, id) {
+    e.stopPropagation()
+    setDragId(id)
+    e.dataTransfer.effectAllowed = 'move'
+  }
+  function handleFieldDragOver(e, id) {
+    e.preventDefault()
+    e.dataTransfer.dropEffect = 'move'
+    if (id !== overId) setOverId(id)
+  }
+  function handleFieldDrop(e, id) {
+    e.preventDefault()
+    if (!dragId || dragId === id) { setDragId(null); setOverId(null); return }
+    setDraftFields(prev => {
+      const fromIdx = prev.findIndex(f => f.id === dragId)
+      const toIdx = prev.findIndex(f => f.id === id)
+      if (fromIdx === -1 || toIdx === -1) return prev
+      const next = [...prev]
+      const [item] = next.splice(fromIdx, 1)
+      next.splice(toIdx, 0, item)
+      return next
+    })
+    setDragId(null)
+    setOverId(null)
+  }
+  function handleFieldDragEnd() {
+    setDragId(null)
+    setOverId(null)
+  }
+
   if (configuring) {
     return (
       <div className="gears-view">
@@ -70,8 +102,24 @@ export default function GearsView({ fields, gearLog, onFieldsChange, onLogChange
 
         <div className="gears-configure">
           {draftFields.map(f => (
-            <div key={f.id} className="gears-config-field">
+            <div
+              key={f.id}
+              className={[
+                'gears-config-field',
+                overId === f.id && dragId !== f.id ? 'gears-config-field--drag-over' : '',
+                dragId === f.id ? 'gears-config-field--dragging' : '',
+              ].join(' ')}
+              onDragOver={e => handleFieldDragOver(e, f.id)}
+              onDrop={e => handleFieldDrop(e, f.id)}
+            >
               <div className="gears-config-field-header">
+                <span
+                  className="gears-config-drag-handle"
+                  draggable
+                  onDragStart={e => handleFieldDragStart(e, f.id)}
+                  onDragEnd={handleFieldDragEnd}
+                  title="Drag to reorder"
+                >⠿</span>
                 <input
                   className="create-input"
                   placeholder="Field name (e.g. Read)"

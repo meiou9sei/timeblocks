@@ -331,7 +331,11 @@
   padding: 0.6rem;
   background: var(--bg-deep);
   flex-shrink: 0;
+  transition: opacity 0.12s, border-color 0.12s;
 }
+
+.gears-config-field--dragging { opacity: 0.4; }
+.gears-config-field--drag-over { border-color: var(--accent); }
 
 .gears-config-field-header {
   display: flex;
@@ -339,6 +343,17 @@
   align-items: center;
 }
 .gears-config-field-header .create-input { flex: 1; }
+
+.gears-config-drag-handle {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  cursor: grab;
+  font-size: 0.9rem;
+  line-height: 1;
+  padding: 0.1rem;
+  user-select: none;
+}
+.gears-config-drag-handle:active { cursor: grabbing; }
 
 .gears-field-remove {
   background: none;

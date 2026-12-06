@@ -105,3 +105,13 @@ Deploy (personal-note)
 ```bash
 npm run build && npm run deploy
 ```
+
+### Moving changes between Macs
+
+The work Mac can't reach GitHub and its npm points at a private mirror, so code is written there and published from the personal Mac:
+
+1. Work Mac, in this folder: `npm run pack` (fixes `package-lock.json` so it points at the public npm registry, then makes `../timeblocks.zip` without node_modules, dist or .git).
+2. Send the zip to the personal Mac.
+3. Personal Mac: `cd ~/Code && unzip -o timeblocks.zip -d ~/Code && cd camerons-hw-schedule-app && npm run release -- "what changed"` (installs, commits, pushes, builds and publishes with gh-pages).
+
+Never replace the project folder on the personal Mac (Finder "Replace" deletes `.git`); always merge with `unzip -o`. After any `npm install` on the work Mac, run `npm run lockfix` before packing (pack does it automatically).

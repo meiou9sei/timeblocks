@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "lockfix": "node scripts/fix-lockfile.mjs",
+    "pack": "node scripts/pack.mjs",
+    "release": "sh scripts/release.sh"
   },
   "dependencies": {
     "firebase": "^12.13.0",

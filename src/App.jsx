@@ -11,6 +11,7 @@ import PomodoroTimer from './components/PomodoroTimer.jsx'
 import { usePomodoro } from './hooks/usePomodoro.js'
 import DistractionsView from './components/DistractionsView.jsx'
 import TemplatesModal from './components/TemplatesModal.jsx'
+import ExportModal from './components/ExportModal.jsx'
 import PlacedBlockEditModal from './components/PlacedBlockEditModal.jsx'
 import HelpModal from './components/HelpModal.jsx'
 import AuthModal from './components/AuthModal.jsx'
@@ -36,6 +37,7 @@ import './styles/focus.css'
 import './styles/rules.css'
 import './styles/mobile.css'
 import './styles/gears.css'
+import './styles/export.css'
 
 
 const uid = () => Math.random().toString(36).slice(2)
@@ -84,6 +86,7 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false)
   const [showHelp, setShowHelp] = useState(false)
   const [showTemplates, setShowTemplates] = useState(false)
+  const [showExport, setShowExport] = useState(false)
   const [editingPlaced, setEditingPlaced] = useState(null) // { placed, track }
   const [distractions,  setDistractions]  = useState(() => load('tb-distractions', []))
   const [mvp, setMvp] = useState(() => {
@@ -810,6 +813,13 @@ export default function App() {
               <line x1="6.5" y1="13" x2="10.5" y2="13" />
             </svg>
           </button>
+          <button className="tmpl-btn" onClick={() => setShowExport(true)} title="Export schedule image">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="15" height="11" rx="1.5" />
+              <path d="M7 5.5l1-2h4l1 2" />
+              <circle cx="10" cy="11" r="2.75" />
+            </svg>
+          </button>
           <button className="settings-btn" onClick={() => setShowSettings(true)} title="Settings">
             ⚙
           </button>
@@ -895,6 +905,14 @@ export default function App() {
               <line x1="6.5" y1="13" x2="10.5" y2="13" />
             </svg>
             Templates
+          </button>
+          <button className="mobile-menu-item" onClick={() => { setShowExport(true); setShowMobileMenu(false) }}>
+            <svg className="mobile-menu-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="15" height="11" rx="1.5" />
+              <path d="M7 5.5l1-2h4l1 2" />
+              <circle cx="10" cy="11" r="2.75" />
+            </svg>
+            Export image
           </button>
           <button className="mobile-menu-item" onClick={() => { setShowSettings(true); setShowMobileMenu(false) }}>
             <svg className="mobile-menu-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -1143,6 +1161,17 @@ export default function App() {
           onImport={handleImportData}
           onReset={handleResetData}
           onClose={() => setShowSettings(false)}
+        />
+      )}
+
+      {showExport && (
+        <ExportModal
+          ideal={ideal}
+          actual={actual}
+          getBlock={getBlock}
+          settings={settings}
+          onSettingsChange={setSettings}
+          onClose={() => setShowExport(false)}
         />
       )}
 
